@@ -1,0 +1,773 @@
+/* CourierPro Day 3 styles: layout, sidebar, cards, tables, forms. */
+
+/* Reset and shared colours */
+:root {
+  --primary: #E11D48;
+  --primary-dark: #BE123C;
+  --white: #FFFFFF;
+  --light-pink: #FCE4EC;
+  --background: #FFF5F7;
+  --border: #E8D5DB;
+  --text-dark: #1F2937;
+  --text-muted: #6B7280;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  color: var(--text-dark);
+  line-height: 1.5;
+}
+
+/* Page layout: sidebar on the left, content on the right */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-wrapper {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Rose-red sidebar */
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  padding: 24px 18px;
+  color: var(--white);
+  background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+  padding: 0 8px;
+}
+
+.brand-icon {
+  font-size: 28px;
+}
+
+.brand-name {
+  font-size: 24px;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  color: var(--white);
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.nav-link.active {
+  background: rgba(255, 255, 255, 0.22);
+  font-weight: bold;
+}
+
+/* White top navigation bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 14px 28px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.page-title {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Hamburger button stays hidden on desktop and tablet */
+.hamburger {
+  display: none;
+  padding: 8px 12px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-form label {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.search-form input {
+  width: 280px;
+}
+
+.notification-icon {
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.user-name {
+  font-weight: bold;
+}
+
+/* Main sections shown as white cards */
+.main-content {
+  flex: 1;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Only the active page view is shown; the hash router toggles this class */
+.page-view {
+  display: none;
+}
+
+.page-view.active-page {
+  display: block;
+}
+
+.section {
+  min-width: 0;
+  scroll-margin-top: 76px;
+  background: var(--white);
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(31, 41, 55, 0.07);
+}
+
+.section h2 {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.section-description {
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+/* Dashboard statistic cards and report cards */
+.stats-grid,
+.reports-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.stats-grid {
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--light-pink);
+  padding: 20px;
+  border-radius: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(225, 29, 72, 0.18);
+}
+
+.stat-card h3 {
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: bold;
+  color: var(--primary);
+  margin: 8px 0 4px;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.recent-bookings h3 {
+  margin-bottom: 12px;
+}
+
+.report-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.report-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+  box-shadow: 0 8px 18px rgba(225, 29, 72, 0.15);
+}
+
+.report-card h3 {
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.report-card p {
+  color: var(--text-muted);
+}
+
+/* Tables used in bookings, personnel, routes, billing and customers */
+.table-container {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.table caption {
+  text-align: left;
+  padding-bottom: 10px;
+  color: var(--text-muted);
+  font-weight: bold;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.table th {
+  background: var(--primary);
+  color: var(--white);
+  white-space: nowrap;
+}
+
+/* Let long generated IDs wrap instead of forcing their column wider */
+.table td:first-child {
+  overflow-wrap: anywhere;
+}
+
+.table tbody tr:hover {
+  background: var(--background);
+}
+
+/* Forms, inputs and buttons */
+.form-group {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #D1D5DB;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.15);
+}
+
+button {
+  padding: 11px 22px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: var(--primary-dark);
+}
+
+/* Shipment tracking form and result box */
+.tracking-form {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.tracking-form .form-group {
+  flex: 1;
+  min-width: 220px;
+  margin-bottom: 0;
+}
+
+.tracking-result {
+  background: var(--light-pink);
+  padding: 18px;
+  border-radius: 10px;
+}
+
+.tracking-result h3 {
+  margin-bottom: 6px;
+}
+
+.tracking-result p {
+  color: var(--text-muted);
+}
+
+/* Login and register cards */
+.auth-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.auth-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.auth-card h3 {
+  margin-bottom: 18px;
+}
+
+.auth-card button {
+  width: 100%;
+}
+
+/* Footer */
+.footer {
+  padding: 18px 28px;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Tablet screens: slimmer sidebar and two-column statistic cards */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 220px;
+    padding: 20px 14px;
+  }
+
+  .brand-name {
+    font-size: 21px;
+  }
+
+  .topbar {
+    padding: 14px 20px;
+  }
+
+  .search-form input {
+    width: 160px;
+  }
+
+  .main-content {
+    padding: 20px;
+    gap: 24px;
+  }
+
+  .section {
+    padding: 20px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile screens: off-canvas sidebar opened by the hamburger button */
+@media (max-width: 640px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 260px;
+    max-width: 80vw;
+    transform: translateX(-100%);
+    transition: transform 0.3s, visibility 0.3s;
+    visibility: hidden;
+    z-index: 1000;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+    visibility: visible;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.25);
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .topbar {
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+  .topbar-actions {
+    width: 100%;
+  }
+
+  .search-form {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .search-form input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .main-content {
+    padding: 16px;
+    gap: 20px;
+  }
+
+  .section {
+    padding: 18px;
+    scroll-margin-top: 128px;
+  }
+
+  .section h2 {
+    font-size: 20px;
+  }
+
+  .stats-grid,
+  .reports-grid,
+  .auth-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tracking-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tracking-form button {
+    width: 100%;
+  }
+
+  .footer {
+    padding: 14px 16px;
+  }
+}
+
+/* Booking form and its success or error message */
+.booking-form,
+.data-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.booking-form .form-group,
+.data-form .form-group {
+  margin-bottom: 0;
+}
+
+.form-message {
+  min-height: 24px;
+  margin-bottom: 16px;
+  font-weight: bold;
+}
+
+.form-message.success {
+  color: #15803D;
+}
+
+.form-message.error {
+  color: var(--primary);
+}
+
+/* Status and personnel dropdowns shown in the bookings table */
+.status-select,
+.personnel-select {
+  width: 132px;
+  padding: 7px 8px;
+  border: 1px solid #D1D5DB;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+/* Empty search result row in the bookings table */
+.no-results {
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* Keep the line breaks in the tracking result text */
+.tracking-result p {
+  white-space: pre-line;
+}
+
+/* Shipment status badges in the bookings tables */
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.status-pending {
+  background: #F3F4F6;
+  color: #374151;
+}
+
+.status-cancelled {
+  background: #FEE2E2;
+  color: #B91C1C;
+}
+
+.status-in-transit {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.status-out-for-delivery {
+  background: #DBEAFE;
+  color: #1E40AF;
+}
+
+.status-delivered {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+/* Edit and delete buttons in table rows, plus cancel-edit buttons */
+.action-button {
+  padding: 6px 12px;
+  margin-right: 6px;
+  font-size: 13px;
+}
+
+.edit-button {
+  background: var(--light-pink);
+  color: var(--primary-dark);
+}
+
+.edit-button:hover,
+.cancel-button:hover {
+  background: #F8BBD0;
+}
+
+.delete-button {
+  background: #FFFFFF;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.delete-button:hover {
+  background: var(--light-pink);
+}
+
+.cancel-button {
+  background: var(--light-pink);
+  color: var(--primary-dark);
+}
+
+/* Personnel availability and route status badges */
+.availability-available,
+.status-active {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.availability-busy {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.availability-off-duty,
+.status-unassigned {
+  background: #E5E7EB;
+  color: #374151;
+}
+
+/* Stacked personnel and status dropdowns in a booking row's Action cell */
+.action-cell select {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.action-cell select:last-child {
+  margin-bottom: 0;
+}
+
+/* Customer search box above the customers table */
+.search-row {
+  display: flex;
+  align-items: end;
+  max-width: 440px;
+  margin-bottom: 16px;
+}
+
+.search-row .form-group {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+/* Report cards show several lines of figures */
+.report-card p {
+  white-space: pre-line;
+}
+
+/* Shipment status breakdown bars */
+.report-breakdown {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.report-breakdown h3 {
+  margin-bottom: 16px;
+  color: var(--primary);
+}
+
+.status-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 32px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.status-bar {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--light-pink);
+  overflow: hidden;
+}
+
+.status-bar-fill {
+  height: 100%;
+  width: 0;
+  transition: width 0.3s;
+}
+
+.bar-pending {
+  background: #9CA3AF;
+}
+
+.bar-cancelled {
+  background: #F87171;
+}
+
+.bar-in-transit {
+  background: #F59E0B;
+}
+
+.bar-out-for-delivery {
+  background: #3B82F6;
+}
+
+.bar-delivered {
+  background: #22C55E;
+}
+
+/* Demo login session status line */
+.auth-status {
+  margin: 4px 0 12px;
+  font-weight: bold;
+}
+
+@media (max-width: 640px) {
+  .status-row {
+    grid-template-columns: 110px 1fr 28px;
+  }
+}

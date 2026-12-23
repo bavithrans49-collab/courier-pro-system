@@ -1,0 +1,9 @@
+# Operating system junk
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editor / IDE folders
+.vscode/
+.idea/
+*.swp

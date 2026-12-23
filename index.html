@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CourierPro - Courier Management System">
+  <title>CourierPro - Courier Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon" aria-hidden="true">📦</span>
+        <h1 class="brand-name">CourierPro</h1>
+      </div>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li class="nav-item"><a class="nav-link" href="#dashboard"><span aria-hidden="true">🏠</span> Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="#bookings"><span aria-hidden="true">📄</span> Bookings</a></li>
+          <li class="nav-item"><a class="nav-link" href="#track-shipment"><span aria-hidden="true">🔍</span> Track Shipment</a></li>
+          <li class="nav-item"><a class="nav-link" href="#delivery-personnel"><span aria-hidden="true">🚚</span> Delivery Personnel</a></li>
+          <li class="nav-item"><a class="nav-link" href="#routes"><span aria-hidden="true">🗺️</span> Routes</a></li>
+          <li class="nav-item"><a class="nav-link" href="#billing"><span aria-hidden="true">💳</span> Billing</a></li>
+          <li class="nav-item"><a class="nav-link" href="#customers"><span aria-hidden="true">👥</span> Customers</a></li>
+          <li class="nav-item"><a class="nav-link" href="#reports"><span aria-hidden="true">📊</span> Reports</a></li>
+          <li class="nav-item"><a class="nav-link" href="#login-register"><span aria-hidden="true">🔐</span> Login / Register</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="hamburger"
+            id="menu-button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="sidebar"
+          >
+            ☰
+          </button>
+          <p class="page-title">Dashboard</p>
+        </div>
+        <div class="topbar-actions">
+          <form class="search-form" action="#" method="get" role="search">
+            <label for="site-search">Search</label>
+            <input type="search" id="site-search" name="search" placeholder="Search shipments, customers...">
+          </form>
+          <span class="notification-icon" aria-label="Notifications" title="Notifications">🔔</span>
+          <div class="user-profile">
+            <span class="user-avatar" aria-hidden="true">A</span>
+            <span class="user-name">Admin User</span>
+          </div>
+        </div>
+      </header>
+      <main class="main-content">
+        <section id="dashboard" class="section page-view dashboard-section">
+          <h2>Dashboard</h2>
+          <p class="section-description">Overview of courier operations, shipment volume and revenue.</p>
+          <div class="stats-grid">
+            <article class="stat-card">
+              <h3>Total Shipments</h3>
+              <p class="stat-value" id="stat-total">0</p>
+              <p class="stat-label">All bookings received</p>
+            </article>
+            <article class="stat-card">
+              <h3>Delivered</h3>
+              <p class="stat-value" id="stat-delivered">0</p>
+              <p class="stat-label">Successfully delivered</p>
+            </article>
+            <article class="stat-card">
+              <h3>In Transit</h3>
+              <p class="stat-value" id="stat-in-transit">0</p>
+              <p class="stat-label">Currently on the way</p>
+            </article>
+            <article class="stat-card">
+              <h3>Pending</h3>
+              <p class="stat-value" id="stat-pending">0</p>
+              <p class="stat-label">Awaiting pickup</p>
+            </article>
+            <article class="stat-card">
+              <h3>Total Revenue</h3>
+              <p class="stat-value" id="stat-revenue">₹0</p>
+              <p class="stat-label">Shipment volume and earnings</p>
+            </article>
+          </div>
+          <article class="recent-bookings">
+            <h3>Recent Bookings</h3>
+            <div class="table-container">
+              <table class="table">
+                <caption>Recent courier bookings</caption>
+                <thead>
+                  <tr><th scope="col">Booking ID</th><th scope="col">Customer</th><th scope="col">Destination</th><th scope="col">Status</th></tr>
+                </thead>
+                <tbody id="recent-bookings-body">
+                  <tr><td>CP001</td><td>Sample Customer</td><td>Sample City</td><td>In Transit</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section id="bookings" class="section page-view bookings-section">
+          <h2>Booking Management</h2>
+          <p class="section-description">View and manage all courier bookings.</p>
+          <form class="booking-form" id="booking-form" action="#" method="post">
+            <div class="form-group">
+              <label for="booking-customer">Customer Name</label>
+              <input type="text" id="booking-customer" name="customer_name" placeholder="Enter customer name" required>
+            </div>
+            <div class="form-group">
+              <label for="booking-customer-phone">Customer Phone</label>
+              <input type="tel" id="booking-customer-phone" name="customer_phone" placeholder="Enter phone (optional)">
+            </div>
+            <div class="form-group">
+              <label for="booking-sender">Sender</label>
+              <input type="text" id="booking-sender" name="sender_address" placeholder="Enter sender" required>
+            </div>
+            <div class="form-group">
+              <label for="booking-receiver">Receiver</label>
+              <input type="text" id="booking-receiver" name="receiver_address" placeholder="Enter receiver" required>
+            </div>
+            <div class="form-group">
+              <label for="booking-destination">Destination</label>
+              <input type="text" id="booking-destination" name="destination" placeholder="Enter destination" required>
+            </div>
+            <div class="form-group">
+              <label for="booking-amount">Amount (₹)</label>
+              <input type="number" id="booking-amount" name="amount" placeholder="Enter amount" min="1" step="any" required>
+            </div>
+            <div class="form-group">
+              <label for="booking-weight">Weight (kg)</label>
+              <input type="number" id="booking-weight" name="weight" placeholder="e.g. 2.5" min="0.1" step="any">
+            </div>
+            <div class="form-group">
+              <label for="booking-route">Route</label>
+              <select id="booking-route" name="route"></select>
+            </div>
+            <button type="submit" id="booking-submit">Add Booking</button>
+            <button type="button" class="cancel-button" id="booking-cancel-edit" hidden>Cancel Edit</button>
+          </form>
+          <p class="form-message" id="booking-message" role="status"></p>
+          <div class="search-row">
+            <div class="form-group">
+              <label for="booking-status-filter">Filter by Status</label>
+              <select id="booking-status-filter" name="booking_status_filter">
+                <option value="All">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="In Transit">In Transit</option>
+                <option value="Out for Delivery">Out for Delivery</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="table">
+              <caption>List of courier bookings</caption>
+              <thead>
+                <tr><th scope="col">Booking ID</th><th scope="col">Customer Name</th><th scope="col">Sender</th><th scope="col">Receiver</th>
+                <th scope="col">Destination</th><th scope="col">Booking Date</th><th scope="col">Amount</th><th scope="col">Weight</th><th scope="col">Route</th><th scope="col">Status</th><th scope="col">Action</th></tr>
+              </thead>
+              <tbody id="bookings-table-body">
+                <tr><td>CP001</td><td>Sample Customer</td><td>Sample Sender</td><td>Sample Receiver</td>
+                <td>Sample City</td><td>01 Jan 2026</td><td>Pending</td><td>View</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="track-shipment" class="section page-view tracking-section">
+          <h2>Track Shipment</h2>
+          <p class="section-description">Enter a tracking number to check the delivery status.</p>
+          <form class="tracking-form" action="#" method="get">
+            <div class="form-group">
+              <label for="tracking-number">Tracking Number</label>
+              <input type="text" id="tracking-number" name="tracking_number" placeholder="e.g. CP001" required>
+            </div>
+            <button type="submit">Track</button>
+          </form>
+          <article class="tracking-result">
+            <h3>Tracking Result</h3>
+            <p id="tracking-result-text">Shipment tracking result will be displayed here.</p>
+          </article>
+        </section>
+
+        <section id="delivery-personnel" class="section page-view personnel-section">
+          <h2>Delivery Personnel</h2>
+          <p class="section-description">List of delivery personnel and their assigned routes.</p>
+          <form class="data-form" id="personnel-form" action="#" method="post">
+            <div class="form-group">
+              <label for="personnel-name">Name</label>
+              <input type="text" id="personnel-name" name="name" placeholder="Enter full name" required>
+            </div>
+            <div class="form-group">
+              <label for="personnel-phone">Phone</label>
+              <input type="tel" id="personnel-phone" name="phone" placeholder="Enter phone number" required>
+            </div>
+            <div class="form-group">
+              <label for="personnel-vehicle">Vehicle</label>
+              <input type="text" id="personnel-vehicle" name="vehicle" placeholder="Enter vehicle details" required>
+            </div>
+            <div class="form-group">
+              <label for="personnel-availability">Availability</label>
+              <select id="personnel-availability" name="availability">
+                <option value="Available">Available</option>
+                <option value="Busy">Busy</option>
+                <option value="Off Duty">Off Duty</option>
+              </select>
+            </div>
+            <button type="submit" id="personnel-submit">Add Personnel</button>
+            <button type="button" class="cancel-button" id="personnel-cancel-edit" hidden>Cancel Edit</button>
+          </form>
+          <p class="form-message" id="personnel-message" role="status"></p>
+          <div class="table-container">
+            <table class="table">
+              <caption>Delivery personnel</caption>
+              <thead>
+                <tr><th scope="col">Personnel ID</th><th scope="col">Name</th><th scope="col">Phone</th>
+                <th scope="col">Vehicle</th><th scope="col">Assigned Route</th><th scope="col">Status</th><th scope="col">Action</th></tr>
+              </thead>
+              <tbody id="personnel-table-body">
+                <tr><td>DP001</td><td>Sample Person</td><td>9876543210</td><td>Sample Vehicle</td><td>Route 1</td><td>Available</td><td>Edit</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="routes" class="section page-view routes-section">
+          <h2>Route Management</h2>
+          <p class="section-description">Courier routes between origin and destination cities.</p>
+          <form class="data-form" id="route-form" action="#" method="post">
+            <div class="form-group">
+              <label for="route-origin">Origin</label>
+              <input type="text" id="route-origin" name="origin" placeholder="Enter origin city" required>
+            </div>
+            <div class="form-group">
+              <label for="route-destination">Destination</label>
+              <input type="text" id="route-destination" name="destination" placeholder="Enter destination city" required>
+            </div>
+            <div class="form-group">
+              <label for="route-distance">Distance (km)</label>
+              <input type="number" id="route-distance" name="distance" placeholder="Enter distance" min="1" step="any" required>
+            </div>
+            <div class="form-group">
+              <label for="route-personnel">Delivery Personnel</label>
+              <select id="route-personnel" name="personnel"></select>
+            </div>
+            <button type="submit" id="route-submit">Add Route</button>
+            <button type="button" class="cancel-button" id="route-cancel-edit" hidden>Cancel Edit</button>
+          </form>
+          <p class="form-message" id="route-message" role="status"></p>
+          <div class="table-container">
+            <table class="table">
+              <caption>Courier routes</caption>
+              <thead>
+                <tr><th scope="col">Route ID</th><th scope="col">Origin</th><th scope="col">Destination</th>
+                <th scope="col">Distance</th><th scope="col">Assigned Bookings</th><th scope="col">Delivery Personnel</th><th scope="col">Status</th><th scope="col">Action</th></tr>
+              </thead>
+              <tbody id="routes-table-body">
+                <tr><td>R001</td><td>Sample Origin</td><td>Sample Destination</td><td>100 km</td><td>Sample Person</td><td>Active</td><td>Edit</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="billing" class="section page-view billing-section">
+          <h2>Billing &amp; Invoicing</h2>
+          <p class="section-description">Invoices and payment status for bookings.</p>
+          <form class="data-form" id="invoice-form" action="#" method="post">
+            <div class="form-group">
+              <label for="invoice-booking">Booking</label>
+              <select id="invoice-booking" name="booking"></select>
+            </div>
+            <div class="form-group">
+              <label for="invoice-status">Payment Status</label>
+              <select id="invoice-status" name="payment_status">
+                <option value="Pending">Pending</option>
+                <option value="Paid">Paid</option>
+              </select>
+            </div>
+            <button type="submit">Generate Invoice</button>
+          </form>
+          <p class="form-message" id="invoice-message" role="status"></p>
+          <div class="table-container">
+            <table class="table">
+              <caption>Invoices</caption>
+              <thead>
+                <tr><th scope="col">Invoice ID</th><th scope="col">Customer</th><th scope="col">Booking ID</th>
+                <th scope="col">Amount</th><th scope="col">Invoice Date</th><th scope="col">Payment Status</th></tr>
+              </thead>
+              <tbody id="invoices-table-body">
+                <tr><td>INV001</td><td>Sample Customer</td><td>CP001</td><td>₹500</td><td>01 Jan 2026</td><td>Paid</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="customers" class="section page-view customers-section">
+          <h2>Customer Management</h2>
+          <p class="section-description">Registered customers and their contact details.</p>
+          <form class="data-form" id="customer-form" action="#" method="post">
+            <div class="form-group">
+              <label for="customer-name">Name</label>
+              <input type="text" id="customer-name" name="name" placeholder="Enter customer name" required>
+            </div>
+            <div class="form-group">
+              <label for="customer-phone">Phone</label>
+              <input type="tel" id="customer-phone" name="phone" placeholder="Enter phone number" required>
+            </div>
+            <div class="form-group">
+              <label for="customer-email">Email</label>
+              <input type="email" id="customer-email" name="email" placeholder="Enter email address" required>
+            </div>
+            <div class="form-group">
+              <label for="customer-address">Address</label>
+              <input type="text" id="customer-address" name="address" placeholder="Enter address" required>
+            </div>
+            <button type="submit" id="customer-submit">Add Customer</button>
+            <button type="button" class="cancel-button" id="customer-cancel-edit" hidden>Cancel Edit</button>
+          </form>
+          <p class="form-message" id="customer-message" role="status"></p>
+          <div class="search-row">
+            <div class="form-group">
+              <label for="customer-search">Search Customers</label>
+              <input type="search" id="customer-search" name="customer_search" placeholder="Search name, phone or email...">
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="table">
+              <caption>Customers</caption>
+              <thead>
+                <tr><th scope="col">Customer ID</th><th scope="col">Name</th><th scope="col">Phone</th>
+                <th scope="col">Email</th><th scope="col">Address</th><th scope="col">Total Bookings</th><th scope="col">Action</th></tr>
+              </thead>
+              <tbody id="customers-table-body">
+                <tr><td>C001</td><td>Sample Customer</td><td>9876543210</td><td>sample@example.com</td><td>Sample Address</td><td>0</td><td>Edit</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="reports" class="section page-view reports-section">
+          <h2>Reports</h2>
+          <p class="section-description">Shipment, revenue and delivery performance reports.</p>
+          <div class="reports-grid">
+            <article class="report-card">
+              <h3>Shipment Report</h3>
+              <p id="report-shipments-text">Summary of bookings, deliveries and shipment volume.</p>
+            </article>
+            <article class="report-card">
+              <h3>Revenue Report</h3>
+              <p id="report-revenue-text">Summary of billed amounts and payments received.</p>
+            </article>
+            <article class="report-card">
+              <h3>Delivery Performance</h3>
+              <p id="report-performance-text">Performance of delivery personnel and routes.</p>
+            </article>
+            <article class="report-card">
+              <h3>Monthly Summary</h3>
+              <p id="report-monthly-text">Monthly courier operations and business summary.</p>
+            </article>
+          </div>
+          <article class="report-breakdown">
+            <h3>Shipment Status Breakdown</h3>
+            <div class="status-row">
+              <span>Pending</span>
+              <div class="status-bar"><div class="status-bar-fill bar-pending" id="bar-pending"></div></div>
+              <span id="bar-count-pending">0</span>
+            </div>
+            <div class="status-row">
+              <span>In Transit</span>
+              <div class="status-bar"><div class="status-bar-fill bar-in-transit" id="bar-in-transit"></div></div>
+              <span id="bar-count-in-transit">0</span>
+            </div>
+            <div class="status-row">
+              <span>Out for Delivery</span>
+              <div class="status-bar"><div class="status-bar-fill bar-out-for-delivery" id="bar-out-for-delivery"></div></div>
+              <span id="bar-count-out-for-delivery">0</span>
+            </div>
+            <div class="status-row">
+              <span>Delivered</span>
+              <div class="status-bar"><div class="status-bar-fill bar-delivered" id="bar-delivered"></div></div>
+              <span id="bar-count-delivered">0</span>
+            </div>
+            <div class="status-row">
+              <span>Cancelled</span>
+              <div class="status-bar"><div class="status-bar-fill bar-cancelled" id="bar-cancelled"></div></div>
+              <span id="bar-count-cancelled">0</span>
+            </div>
+          </article>
+        </section>
+
+        <section id="login-register" class="section page-view auth-section">
+          <h2>Login / Register</h2>
+          <p class="section-description">Login to your account or create a new account.</p>
+          <div class="auth-grid">
+            <article class="auth-card">
+              <h3>Login</h3>
+              <form class="login-form" action="#" method="post">
+                <div class="form-group">
+                  <label for="login-email">Email Address</label>
+                  <input type="email" id="login-email" name="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                  <label for="login-password">Password</label>
+                  <input type="password" id="login-password" name="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit">Login</button>
+              </form>
+              <p class="form-message" id="login-message" role="status"></p>
+            </article>
+            <article class="auth-card">
+              <h3>Register</h3>
+              <form class="register-form" action="#" method="post">
+                <div class="form-group">
+                  <label for="register-name">Full Name</label>
+                  <input type="text" id="register-name" name="full_name" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                  <label for="register-email">Email Address</label>
+                  <input type="email" id="register-email" name="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                  <label for="register-phone">Phone Number</label>
+                  <input type="tel" id="register-phone" name="phone" placeholder="Enter your phone number" required>
+                </div>
+                <div class="form-group">
+                  <label for="register-password">Password</label>
+                  <input type="password" id="register-password" name="password" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                  <label for="register-confirm-password">Confirm Password</label>
+                  <input type="password" id="register-confirm-password" name="confirm_password" placeholder="Confirm your password" required>
+                </div>
+                <button type="submit">Register</button>
+              </form>
+              <p class="form-message" id="register-message" role="status"></p>
+            </article>
+          </div>
+          <p class="auth-status" id="auth-status">Not logged in. Log in above, or register a demo account.</p>
+          <button type="button" class="cancel-button" id="logout-button" hidden>Logout</button>
+        </section>
+      </main>
+      <footer class="footer">
+        <p>&copy; 2026 CourierPro. All rights reserved.</p>
+      </footer>
+    </div>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>
